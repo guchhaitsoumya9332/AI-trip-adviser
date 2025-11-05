@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌍 AI Trip Advisor</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>✈️ AI Trip Advisor</h1>
+    <p>Plan your dream vacation, explore destinations, and book instantly with AI!</p>
+  </header>
+
+  <main>
+    <!-- Trip Planner -->
+    <section class="trip-form">
+      <h2>🧭 Plan Your Trip</h2>
+      <input id="destination" placeholder="Enter destination (e.g., Paris)" />
+      <input id="budget" placeholder="Budget (e.g., $1000)" />
+      <input id="duration" placeholder="Duration (e.g., 5 days)" />
+      <textarea id="prompt" placeholder="Any preferences (adventure, beaches, food, etc.)"></textarea>
+      <button onclick="getAITrip()">✨ Get AI Trip Plan</button>
+    </section>
+
+    <!-- AI Recommendations -->
+    <section id="recommendations" class="output-box"></section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+      <h2>🛎️ Book Your Trip</h2>
+      <div class="booking-form">
+        <input id="name" placeholder="Full Name" />
+        <input id="email" placeholder="Email Address" />
+        <input id="people" type="number" placeholder="Number of People" />
+        <select id="transport">
+          <option value="">Select Transport</option>
+          <option>Flight ✈️</option>
+          <option>Train 🚆</option>
+          <option>Bus 🚌</option>
+        </select>
+        <select id="hotel">
+          <option value="">Select Hotel Type</option>
+          <option>Luxury ⭐⭐⭐⭐</option>
+          <option>Standard ⭐⭐⭐</option>
+          <option>Budget ⭐⭐</option>
+        </select>
+        <button onclick="bookTrip()">✅ Confirm Booking</button>
+      </div>
+      <div id="bookingResult"></div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="paymentSection" style="display:none;">
+      <h2>💳 Payment & Bill Summary</h2>
+      <div id="billSummary">
+        <p><strong>Destination:</strong> <span id="billDestination"></span></p>
+        <p><strong>Hotel Type:</strong> <span id="billHotel"></span></p>
+        <p><strong>Transport:</strong> <span id="billTransport"></span></p>
+        <p><strong>People:</strong> <span id="billPeople"></span></p>
+        <p><strong>Total Amount:</strong> <span id="billAmount"></span></p>
+      </div>
+
+      <h3>Enter Payment Details</h3>
+      <input type="text" id="cardName" placeholder="Cardholder Name" />
+      <input type="text" id="cardNumber" placeholder="Card Number (16 digits)" maxlength="16" />
+      <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" />
+      <input type="text" id="cvv" placeholder="CVV" maxlength="3" />
+      <button onclick="makePayment()">💰 Pay Now</button>
+
+      <div id="paymentSuccess" class="success-message">✅ Payment successful! Your booking is confirmed.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>💡 Powered by Google Gemini AI | Designed by Soumyadeep ✨</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
